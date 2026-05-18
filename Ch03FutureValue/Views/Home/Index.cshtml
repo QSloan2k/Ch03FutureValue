@@ -1,0 +1,40 @@
+﻿@model FutureValueModel
+@{
+    ViewBag.Title = "Future Value Calculator";
+}
+
+
+<form asp-action="Index" method="post">
+    @* <div asp-validation-summary="All"></div> *@
+    <div class="row mt-2">
+        <label class="col-sm-3 form-label" asp-for="MonthlyInvestment">Monthly Investment: </label>
+        <div class="col-sm-3">
+            <input class="form-control" asp-for="MonthlyInvestment" />
+        </div>
+        <span class="col text-danger" asp-validation-for="MonthlyInvestment"></span>
+    </div>
+    <div class="row">
+        <label class="col-sm-3 form-label" asp-for="YearlyInterestRate">Yearly Interest Rate: </label>
+        <div class="col-sm-3">
+            <input class="form-control" asp-for="YearlyInterestRate" />
+        </div>
+        <span class="col text-danger" asp-validation-for="YearlyInterestRate"></span>
+    </div>
+    <div class="row">
+        <label class="col-sm-3 form-label" asp-for="Years">Number of Years: </label>
+        <div class="col-sm-3">
+            <input class="form-control" asp-for="Years" />
+        </div>
+        <span class="col text-danger" asp-validation-for="Years"></span>
+    </div>
+    <div class="row">
+        <label class="col-sm-3 form-label">Future Value: </label>
+        <label class="col-sm-3 form-label">@ViewBag.FV.ToString("c2")</label>
+    </div>
+    <div class="row">
+        <div class="offset-sm-3">
+            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-piggy-bank"></i> Calculate</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Clear</a>
+        </div>
+    </div>
+</form>
